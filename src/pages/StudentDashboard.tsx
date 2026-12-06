@@ -115,7 +115,7 @@ export default function StudentDashboard({ onNavigate }: { onNavigate: (view: St
           <h2>One place for learning, skills and opportunity.</h2>
           <p>Explore your courses, practise your skills and build your future with tools connected to your MELA account.</p>
           <div className="mela-hero-actions">
-            {feature_flags.practice && <button type="button" className="btn mela-hero-primary" onClick={() => onNavigate('practice')}>{t('startPracticing')} <BookOpen size={17} aria-hidden="true" /></button>}
+            {feature_flags.practice && <button type="button" className="btn mela-hero-primary" onClick={() => onNavigate('practice')}>Continue Learning <BookOpen size={17} aria-hidden="true" /></button>}
             {feature_flags.career_passport !== false && <button type="button" className="btn mela-hero-secondary" aria-label="Open Career Passport updates" onClick={() => onNavigate('passport')}>Career Passport <ShieldCheck size={17} aria-hidden="true" /></button>}
           </div>
         </div>

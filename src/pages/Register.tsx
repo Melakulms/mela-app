@@ -282,7 +282,7 @@ export default function Register({ onSwitchToLogin, onRegistered }: {
           <p>One Telegram account can verify one MELA account. No Telegram? Use an administrator invitation. Keep your recovery code for password recovery.</p>
         </div>
         <div className="field" hidden={step !== 3}>
-          <label htmlFor="accessCode">{t('authAccessCode')}</label>
+          <label htmlFor="accessCode">Access code (Telegram verification or invitation)</label>
           <input id="accessCode" required autoComplete="off" spellCheck={false} value={accessCode} onChange={(e) => setAccessCode(e.target.value)} disabled={busy} />
           <span className="field-hint">Paste your Telegram verification code or administrator invitation here. Telegram codes expire after 10 minutes and work only once for the chosen username.</span>
         </div>

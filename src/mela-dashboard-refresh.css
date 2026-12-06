@@ -278,3 +278,376 @@ html .app-shell.mela-professional .dashboard-hero.mela-featured-hero {
 @media (prefers-reduced-motion: no-preference) and (hover:hover) {
   .app-shell.mela-professional .dashboard-main .module-card:not(:disabled):hover { transform: translateY(-3px); }
 }
+
+
+/* Final visual pass: match the approved MELA dashboard reference on phones. */
+.app-shell.mela-professional {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(83,126,196,.09), transparent 32rem),
+    #f3f6fc;
+  color: #172b4d;
+}
+.app-shell.mela-professional .dash-main.dashboard-main {
+  width: min(100%, 1180px);
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(.85rem, 3vw, 1.5rem) 7.5rem;
+}
+.app-shell.mela-professional .mela-welcome {
+  margin: .25rem 0 1.15rem;
+  align-items: center;
+}
+.app-shell.mela-professional .mela-welcome .eyebrow {
+  color: #416cae;
+  font-size: .76rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.app-shell.mela-professional .mela-welcome h1 {
+  color: #142747;
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  font-weight: 850;
+  line-height: 1.16;
+  letter-spacing: -.045em;
+}
+.app-shell.mela-professional .mela-welcome p {
+  color: #65758e;
+  font-size: .98rem;
+}
+.app-shell.mela-professional .mela-welcome-tag {
+  border: 1px solid #d8e3f3;
+  border-radius: 999px;
+  padding: .6rem .85rem;
+  font-size: .8rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.app-shell.mela-professional .dashboard-hero.mela-featured-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(180px, .55fr);
+  align-items: center;
+  gap: 1rem;
+  min-height: 245px;
+  padding: clamp(1.35rem, 4vw, 2.35rem);
+  margin: 0 0 1.15rem;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 26px;
+  background: linear-gradient(116deg, #102442 0%, #183967 55%, #28599a 100%);
+  box-shadow: 0 18px 42px rgba(20,39,71,.2);
+}
+.app-shell.mela-professional .mela-featured-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  right: -95px;
+  top: -145px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.13);
+  box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 62px rgba(255,255,255,.025);
+}
+.app-shell.mela-professional .mela-hero-copy { max-width: 650px; }
+.app-shell.mela-professional .mela-hero-copy .eyebrow {
+  color: #bcd1f3;
+  font-size: .72rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+.app-shell.mela-professional .mela-hero-copy h2 {
+  max-width: 590px;
+  margin: .55rem 0 .65rem;
+  color: #fff;
+  font-size: clamp(1.65rem, 4vw, 2.45rem);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.app-shell.mela-professional .mela-hero-copy p {
+  max-width: 520px;
+  margin: 0;
+  color: #d9e5f7;
+  font-size: .98rem;
+  line-height: 1.6;
+}
+.app-shell.mela-professional .mela-hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+}
+.app-shell.mela-professional .mela-hero-orbit {
+  width: 142px;
+  height: 142px;
+  display: grid;
+  place-items: center;
+  border: 9px solid rgba(255,255,255,.35);
+  border-radius: 42px;
+  color: #234b83;
+  background: linear-gradient(145deg,#fff 0%,#dce9ff 100%);
+  box-shadow: 0 18px 38px rgba(4,17,39,.25), inset 0 0 0 1px #fff;
+  transform: rotate(-7deg);
+}
+.app-shell.mela-professional .mela-hero-orbit svg { transform: rotate(7deg); }
+.app-shell.mela-professional .mela-hero-spark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 18px rgba(4,17,39,.18);
+}
+.app-shell.mela-professional .mela-hero-spark-one { top: 4px; right: 12%; }
+.app-shell.mela-professional .mela-hero-spark-two { bottom: 5px; right: 15%; }
+.app-shell.mela-professional .mela-hero-spark-three { left: 5%; bottom: 18%; }
+.app-shell.mela-professional .mela-hero-actions { margin-top: 1.25rem; gap: .65rem; }
+.app-shell.mela-professional .mela-hero-actions .btn {
+  min-height: 46px;
+  border-radius: 13px;
+  padding: .72rem 1rem;
+  font-weight: 800;
+}
+.app-shell.mela-professional .mela-hero-primary {
+  color: #17345e;
+  background: #fff;
+  box-shadow: 0 7px 16px rgba(3,16,38,.16);
+}
+.app-shell.mela-professional .mela-hero-secondary {
+  color: #fff;
+  border-color: rgba(255,255,255,.45);
+  background: rgba(255,255,255,.09);
+}
+.app-shell.mela-professional .mela-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .7rem;
+  padding: 0;
+  margin: 0 0 1.35rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.app-shell.mela-professional .mela-dashboard-stats > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: .2rem;
+  min-height: 88px;
+  padding: .9rem 1rem;
+  border: 1px solid #dfe7f2;
+  border-radius: 17px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 6px 18px rgba(20,39,71,.045);
+}
+.app-shell.mela-professional .mela-dashboard-stats .stat-value {
+  color: #1d477f;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1;
+}
+.app-shell.mela-professional .mela-dashboard-stats .stat-label {
+  color: #667790;
+  font-size: .78rem;
+  font-weight: 750;
+}
+.app-shell.mela-professional .mela-quick-start { margin: 0 0 1.2rem; }
+.app-shell.mela-professional .section-heading {
+  margin: 1.25rem 0 .75rem;
+}
+.app-shell.mela-professional .section-heading h2 {
+  color: #172f53;
+  font-size: 1.22rem;
+  font-weight: 850;
+  letter-spacing: -.025em;
+}
+.app-shell.mela-professional .mela-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .7rem;
+}
+.app-shell.mela-professional .mela-quick-card {
+  min-width: 0;
+  min-height: 82px;
+  padding: .85rem;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #dfe7f2;
+  box-shadow: 0 5px 16px rgba(20,39,71,.045);
+}
+.app-shell.mela-professional .mela-quick-card strong {
+  color: #1a355d;
+  font-size: .9rem;
+  font-weight: 850;
+}
+.app-shell.mela-professional .mela-quick-card small {
+  color: #718099;
+  font-size: .77rem;
+  line-height: 1.35;
+}
+.app-shell.mela-professional .mela-daily-goal {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .9rem 1rem;
+  margin: 0 0 1.2rem;
+  border: 1px solid #dce6f3;
+  border-radius: 17px;
+  background: linear-gradient(100deg,#edf3fc,#fff);
+}
+.app-shell.mela-professional .mela-daily-goal strong { color: #1c365e; font-weight: 850; }
+.app-shell.mela-professional .mela-daily-goal p { margin: .18rem 0 0; font-size: .83rem; }
+.app-shell.mela-professional .module-search {
+  max-width: 100%;
+  margin: .85rem 0 .65rem;
+}
+.app-shell.mela-professional .module-search input {
+  min-height: 48px;
+  padding-inline: 1rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(20,39,71,.035);
+}
+.app-shell.mela-professional .dashboard-main .module-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .85rem;
+}
+.app-shell.mela-professional .dashboard-main .module-card {
+  position: relative;
+  min-height: 178px;
+  padding: 1rem;
+  border: 1px solid #dce5f1;
+  border-top: 3px solid #3768ad;
+  border-radius: 18px;
+  background: linear-gradient(155deg,#fff 0%,#f5f8fd 100%);
+  box-shadow: 0 6px 18px rgba(20,39,71,.055);
+}
+.app-shell.mela-professional .dashboard-main .module-card .module-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #214b8d;
+  background: #e9f0fb;
+  border: 1px solid #d8e4f5;
+}
+.app-shell.mela-professional .dashboard-main .module-card h3 {
+  color: #183253;
+  font-size: 1rem;
+  font-weight: 850;
+  line-height: 1.3;
+}
+.app-shell.mela-professional .dashboard-main .module-card p {
+  color: #687991;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+.app-shell.mela-professional .dashboard-main .module-card .mela-module-open {
+  color: #2856a6;
+  font-size: .82rem;
+  font-weight: 850;
+}
+.app-shell.mela-professional .dashboard-main .module-card:disabled {
+  background: #f1f4f8;
+  border-top-color: #b1bfd2;
+  box-shadow: none;
+}
+.app-shell.mela-professional .dashboard-main .module-card:focus-visible,
+.app-shell.mela-professional .mela-quick-card:focus-visible {
+  outline: 3px solid #6c94d0;
+  outline-offset: 3px;
+}
+.app-shell.mela-professional .bottom-nav {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  bottom: max(9px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 20px), 650px);
+  margin: 0;
+  padding: .38rem .45rem;
+  border: 1px solid #d8e2ef;
+  border-radius: 19px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 10px 30px rgba(15,35,66,.17);
+  backdrop-filter: blur(16px);
+}
+.app-shell.mela-professional .bottom-nav button {
+  min-height: 48px;
+  min-width: 54px;
+  border-radius: 13px;
+  font-weight: 750;
+}
+.app-shell.mela-professional .bottom-nav button.active {
+  color: #214b8d;
+  background: #eaf1fc;
+}
+@media (max-width: 760px) {
+  .app-shell.mela-professional .dashboard-main .module-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: .68rem;
+  }
+  .app-shell.mela-professional .dashboard-main .module-card {
+    min-height: 166px;
+    padding: .88rem;
+  }
+  .app-shell.mela-professional .mela-quick-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .app-shell.mela-professional .mela-quick-card:last-child { grid-column: 1 / -1; }
+  .app-shell.mela-professional .dashboard-hero.mela-featured-hero {
+    grid-template-columns: minmax(0,1fr) 118px;
+    min-height: 220px;
+    padding: 1.2rem;
+    border-radius: 22px;
+  }
+  .app-shell.mela-professional .mela-hero-art { min-height: 140px; }
+  .app-shell.mela-professional .mela-hero-orbit {
+    width: 105px;
+    height: 105px;
+    border-width: 7px;
+    border-radius: 32px;
+  }
+  .app-shell.mela-professional .mela-hero-orbit svg { width: 39px; height: 39px; }
+  .app-shell.mela-professional .mela-hero-spark { width: 34px; height: 34px; border-radius: 11px; }
+  .app-shell.mela-professional .mela-hero-spark svg { width: 17px; height: 17px; }
+}
+@media (max-width: 480px) {
+  .app-shell.mela-professional .mela-welcome-tag { display: none; }
+  .app-shell.mela-professional .dashboard-hero.mela-featured-hero {
+    grid-template-columns: minmax(0,1fr) 78px;
+    gap: .3rem;
+    min-height: 0;
+    padding: 1.1rem;
+  }
+  .app-shell.mela-professional .mela-hero-copy h2 { font-size: 1.48rem; }
+  .app-shell.mela-professional .mela-hero-copy p { font-size: .85rem; line-height: 1.45; }
+  .app-shell.mela-professional .mela-hero-actions { flex-wrap: wrap; margin-top: .9rem; }
+  .app-shell.mela-professional .mela-hero-actions .btn { min-height: 42px; padding: .62rem .72rem; font-size: .82rem; }
+  .app-shell.mela-professional .mela-hero-art { min-height: 105px; }
+  .app-shell.mela-professional .mela-hero-orbit { width: 74px; height: 74px; border-width: 5px; border-radius: 24px; }
+  .app-shell.mela-professional .mela-hero-orbit svg { width: 30px; height: 30px; }
+  .app-shell.mela-professional .mela-hero-spark-one { top: 0; right: 0; }
+  .app-shell.mela-professional .mela-hero-spark-two { bottom: 0; right: 0; }
+  .app-shell.mela-professional .mela-hero-spark-three { left: -2px; bottom: 10%; }
+  .app-shell.mela-professional .mela-dashboard-stats { gap: .45rem; }
+  .app-shell.mela-professional .mela-dashboard-stats > div { min-height: 72px; padding: .65rem; border-radius: 14px; }
+  .app-shell.mela-professional .mela-dashboard-stats .stat-label { font-size: .69rem; }
+  .app-shell.mela-professional .dashboard-main .module-card { min-height: 158px; }
+  .app-shell.mela-professional .dashboard-main .module-card h3 { font-size: .94rem; }
+  .app-shell.mela-professional .dashboard-main .module-card p { font-size: .79rem; }
+  .app-shell.mela-professional .bottom-nav { width: calc(100% - 16px); }
+}
+@media (max-width: 350px) {
+  .app-shell.mela-professional .dashboard-main .module-grid { grid-template-columns: 1fr; }
+  .app-shell.mela-professional .mela-hero-art { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell.mela-professional .dashboard-main .module-card,
+  .app-shell.mela-professional .mela-quick-card { transition: none; }
+}

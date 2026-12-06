@@ -1,7 +1,6 @@
 import { useI18n } from '../i18n'
 import { telegramRegistrationLink } from '../lib/telegram-registration'
 import AuthLayout from '../components/AuthLayout'
-import RegistrationGuide from '../components/RegistrationGuide'
 import GradeSelectionPreview from '../components/GradeSelectionPreview'
 import RegistrationEligibility from '../components/RegistrationEligibility'
 import { validateRegistrationEligibility, type RegistrationAgeBand } from '../lib/registration-requirements'

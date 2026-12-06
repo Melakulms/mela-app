@@ -1,6 +1,7 @@
 import { useI18n } from '../i18n'
 import { telegramRegistrationLink } from '../lib/telegram-registration'
 import AuthLayout from '../components/AuthLayout'
+import RegistrationGuide from '../components/RegistrationGuide'
 import GradeSelectionPreview from '../components/GradeSelectionPreview'
 import RegistrationEligibility from '../components/RegistrationEligibility'
 import { validateRegistrationEligibility, type RegistrationAgeBand } from '../lib/registration-requirements'
@@ -146,6 +147,7 @@ export default function Register({ onSwitchToLogin, onRegistered }: {
         <span className="auth-wordmark">MELA</span>
         <h1>{t('authEmailJoin')}</h1>
         <p className="auth-subtitle">{t('authEmailHelp')} Email signup requires a confirmation email. If delivery is unavailable, use an administrator-issued invitation to register without email.</p>
+        <RegistrationGuide />
         {error && <div className="banner banner-error" role="alert">{error}</div>}
         {emailDeliveryBlocked && <div className="banner banner-info" role="status">
           You can register without email delivery using a one-time invitation from an authorized MELA administrator.
@@ -203,6 +205,7 @@ export default function Register({ onSwitchToLogin, onRegistered }: {
       <span className="auth-wordmark">MELA</span>
       <h1>{t('authJoin')}</h1>
       <p className="auth-subtitle">{t('authJoinHelp')} Register without email using a private Telegram verification code or an administrator invitation. This verifies invitation control only; it is not verified email, phone ownership, or legal identity. Additional verification is required for protected features. Guardian consent and professional verification are separate checks.</p>
+      <RegistrationGuide />
       <div className="banner banner-info">
         <strong>Start learning now — no account needed</strong>
         <p>Try free maths practice and read the AI foundations handbook. The handbook is a draft awaiting teacher review. These public resources do not save progress to an account.</p>

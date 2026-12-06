@@ -829,3 +829,16 @@ html[data-mela-reading='compact'] .lesson-content p { line-height: 1.35; }
   .auth-layout .auth-card .btn-primary,
   .auth-layout .auth-card form .field { transition:none; }
 }
+
+.registration-step-header { margin: 1rem 0 1.35rem; }
+.registration-step-meta { display: flex; justify-content: space-between; gap: .75rem; align-items: center; margin-bottom: .7rem; color: var(--muted); font-size: .8rem; }
+.registration-step-meta strong { color: var(--ink); text-align: right; }
+.registration-progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; }
+.registration-progress span { height: 5px; border-radius: 99px; background: var(--line); }
+.registration-progress span.is-complete { background: var(--gold); }
+.registration-step-footer { margin-top: 1.25rem; }
+.registration-step-actions { display: flex; align-items: center; gap: .65rem; }
+.registration-step-actions .btn-block { flex: 1; }
+.registration-step-actions > .btn-secondary { min-width: 88px; }
+[hidden] { display: none !important; }
+@media (max-width: 430px) { .registration-step-actions .btn { min-height: 48px; } }

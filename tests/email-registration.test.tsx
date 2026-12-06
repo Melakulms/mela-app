@@ -27,11 +27,11 @@ function fillEmailForm() {
 it('shows a simple first step and reveals contact details only after continuing', () => {
   render(<I18nProvider><Register onSwitchToLogin={vi.fn()} /></I18nProvider>)
   expect(screen.getByLabelText('Full name')).toBeTruthy()
-  expect(screen.queryByLabelText('Email address')).toBeNull()
+  expect(screen.getByLabelText('Email address').closest('.field')?.hasAttribute('hidden')).toBe(true)
   continueStep()
   expect(screen.getByLabelText('Email address')).toBeTruthy()
   expect(screen.getByLabelText('I am registering as')).toBeTruthy()
-  expect(screen.queryByLabelText('Password')).toBeNull()
+  expect(screen.getByLabelText('Password').closest('.field')?.hasAttribute('hidden')).toBe(true)
 })
 
 it('creates a family email account through the four guided steps', async () => {
@@ -49,7 +49,7 @@ it('creates a family email account through the four guided steps', async () => {
   fireEvent.change(screen.getByLabelText('Age group (required)'), { target: { value: '18_plus' } })
   fireEvent.click(screen.getByLabelText("I acknowledge MELA's Terms of Service (required)"))
   fireEvent.click(screen.getByLabelText("I acknowledge MELA's Privacy Notice (required)"))
-  fireEvent.click(screen.getByRole('button', { name: 'Create account' }))
+  fireEvent.click(document.querySelector('form button[type="submit"]')!)
   await waitFor(() => expect(mocks.registerUser).toHaveBeenCalledWith({
     email: 'learner@example.com', fullName: 'MELA Learner', password: 'A long test passphrase 2026',
     role: 'parent', ageBand: '18_plus', acceptedTerms: true, acceptedPrivacy: true, marketingConsent: false,

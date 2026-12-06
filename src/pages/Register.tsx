@@ -264,7 +264,7 @@ export default function Register({ onSwitchToLogin, onRegistered }: {
           {role === 'student' && <span className="field-hint" role="status">After signing in, complete mandatory registration setup by selecting your school grade (1–12) or college/university level. Practice uses the saved grade, not a separate grade picker.</span>}
         </div>
 
-        <div className="banner banner-info">
+        <div className="banner banner-info" hidden={step !== 3}>
           <strong>Verify with Telegram — no email needed</strong>
           <p>1. Choose your username and account type. 2. Open the bot and tap Start. 3. Copy its private code into the field below within 10 minutes, then create your account.</p>
           {telegramLink

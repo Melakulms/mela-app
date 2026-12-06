@@ -59,7 +59,7 @@ export default function Register({ onSwitchToLogin, onRegistered }: {
     if (step < stepCount) {
       if (mode === 'email') {
         if (step === 1 && name.length < 2) { setError(t('authNameRequired')); return }
-        if (step === 2 && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim())) { setError(t('authEmailInvalid')); return }
+        if (step === 2 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setError(t('authEmailInvalid')); return }
         if (step === 3 && password.length < 12) { setError(t('authEmailPasswordHelp')); return }
         if (step === 3 && password !== confirmPassword) { setError(t('authMismatch')); return }
       } else {
@@ -238,9 +238,9 @@ export default function Register({ onSwitchToLogin, onRegistered }: {
 
       {error && <div className="banner banner-error" role="alert">{error}</div>}
 
-      <form onSubmit={submit}>
+      <form onSubmit={submit} noValidate>
         <div className="field" hidden={step !== 2}><label htmlFor="mela-referral">Referral code (optional)</label><input id="mela-referral" maxLength={40} value={invitationCode} autoCapitalize="characters" onChange={e => setInvitationCode(e.target.value.trim().toUpperCase())} disabled={busy} /><span className="field-hint">A MELA invitation link fills this automatically. Referral rewards require a first independently verified paid subscription, not registration.</span></div>
-        <div className="field">
+        <div className="field" hidden={step !== 1}>
           <label htmlFor="fullName">{t('authFullName')}</label>
           <input id="fullName" required minLength={2} maxLength={100} autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} disabled={busy} />
         </div>

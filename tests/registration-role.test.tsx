@@ -24,7 +24,7 @@ it('requires a name before showing account details', () => {
   openForm()
   continueStep()
   expect(screen.getByRole('alert').textContent).toContain('Please enter your full name')
-  expect(screen.queryByLabelText('Username')).toBeNull()
+  expect(screen.getByLabelText('Username').closest('.field')?.hasAttribute('hidden')).toBe(true)
   expect(mocks.registerBetaUser).not.toHaveBeenCalled()
 })
 

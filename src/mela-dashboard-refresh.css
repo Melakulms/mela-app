@@ -651,3 +651,74 @@ html .app-shell.mela-professional .dashboard-hero.mela-featured-hero {
   .app-shell.mela-professional .dashboard-main .module-card,
   .app-shell.mela-professional .mela-quick-card { transition: none; }
 }
+
+
+/* Light-blue platform canvas and a dedicated, single-screen Settings area. */
+body { background: #e8f3ff; }
+.app-shell.mela-professional { background: #e8f3ff; }
+body.mela-settings-open { overflow: hidden; }
+body.mela-settings-open .app-shell { display: none !important; }
+.device-settings.is-open {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+  background: #e8f3ff;
+  color: #172f53;
+}
+.device-settings.is-open .settings-center {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: .4rem 0 2rem;
+}
+.device-settings.is-open .settings-center-heading {
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #cbdcf0;
+}
+.device-settings.is-open .settings-center-heading h1,
+.device-settings.is-open .settings-group h2 { color: #173967; }
+.device-settings.is-open .settings-center-heading p,
+.device-settings.is-open .settings-hint { color: #526985; }
+.device-settings.is-open .settings-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .8rem;
+  margin: 1.2rem 0;
+}
+.device-settings.is-open .settings-category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .45rem;
+  min-height: 112px;
+  padding: 1rem 2.5rem 1rem 1rem;
+  text-align: left;
+  color: #173967;
+  background: #fff;
+  border: 1px solid #cbdcf0;
+  border-radius: 16px;
+  box-shadow: 0 5px 16px rgba(30,70,120,.07);
+  cursor: pointer;
+}
+.device-settings.is-open .settings-category-card strong { font-size: 1rem; }
+.device-settings.is-open .settings-category-card span { color: #60758f; font-size: .88rem; line-height: 1.4; }
+.device-settings.is-open .settings-category-card b { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: #2856a6; font-size: 1.6rem; }
+.device-settings.is-open .settings-category-card:focus-visible { outline: 3px solid #2856a6; outline-offset: 3px; }
+.device-settings.is-open .settings-group {
+  margin: 1rem 0;
+  background: #fff;
+  border-color: #cbdcf0;
+  box-shadow: 0 5px 16px rgba(30,70,120,.06);
+}
+.device-settings.is-open .settings-back-button { margin: 1rem 0 .25rem; }
+.device-settings.is-open .settings-buttons .btn,
+.device-settings.is-open .settings-center-heading .btn { min-height: 44px; }
+@media (max-width: 520px) {
+  .device-settings.is-open .settings-category-grid { grid-template-columns: 1fr; }
+  .device-settings.is-open .settings-category-card { min-height: 88px; }
+}

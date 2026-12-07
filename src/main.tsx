@@ -14,6 +14,7 @@ import './pwa-update.css'
 import './mela-motion.css'
 import './mela-professional.css'
 import './mela-dashboard-refresh.css'
+import './mela-readable-type.css'
 
 // Historical admin deployments shared this origin and persisted a privileged
 // Supabase session. Remove that legacy credential before rendering any MELA UI.

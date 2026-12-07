@@ -78,8 +78,11 @@ it('submits a fully completed guided invitation registration', async () => {
   })))
 })
 
-it('offers public learning before an invitation is available', () => {
+it('keeps the registration screen focused on account creation', () => {
   openForm()
-  expect(screen.getByRole('link', { name: 'Open free study library' }).getAttribute('href')).toBe('/offline.html')
+  expect(screen.queryByRole('link', { name: 'Open free study library' })).toBeNull()
+  expect(screen.queryByText(/free maths practice/i)).toBeNull()
+  expect(screen.queryByText(/AI foundations handbook/i)).toBeNull()
+  expect(screen.queryByRole('link', { name: /settings|downloads/i })).toBeNull()
   expect(mocks.registerBetaUser).not.toHaveBeenCalled()
 })

@@ -226,7 +226,15 @@ export default function Register({ onSwitchToLogin, onRegistered }: {
       <span className="auth-wordmark">MELA</span>
       <h1>{t('authJoin')}</h1>
       <StepProgress step={step} total={stepCount} title={stepTitle} />
-      <p className="auth-subtitle">{t('authJoinHelp')} Register without email using a private Telegram verification code or an administrator invitation. This verifies invitation control only; it is not verified email, phone ownership, or legal identity. Additional verification is required for protected features. Guardian consent and professional verification are separate checks.</p>
+      <p className="auth-subtitle">{t('authJoinHelp')} Register in a few guided steps using your MELA access code.</p>
+      <details className="registration-verification-details">
+        <summary><strong>Important: understand how account verification works</strong></summary>
+        <div className="registration-verification-popout">
+          <p>Use the access code provided by MELA to create your account. Register without email using a private Telegram verification code or an administrator invitation.</p>
+          <p>This verifies invitation control only; it is not verified email, phone ownership, or legal identity. Additional verification is required for protected features.</p>
+          <p>Guardian consent and professional verification are separate checks.</p>
+        </div>
+      </details>
 
       <div className="banner banner-info">
         <strong>Start learning now — no account needed</strong>

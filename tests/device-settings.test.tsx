@@ -47,7 +47,7 @@ it('does not show an unnecessary MELA Home button in the page header', () => {
   expect(screen.queryByRole('link',{name:'MELA Home',exact:true})).toBeNull()
   expect(screen.getByRole('button',{name:'Settings & downloads — app version'})).toBeTruthy()
   act(() => { window.dispatchEvent(new Event('mela:open-settings')) })
-  expect(screen.getAllByRole('link',{name:'Back to MELA Home'}).length).toBeGreaterThan(0)
+  expect(screen.getAllByRole('button',{name:'Back to MELA Home'}).length).toBeGreaterThan(0)
 })
 
 it('opens the published Settings panel from signed-in navigation', () => {
@@ -92,11 +92,18 @@ it('keeps a user-set learning target and retains other saved account data when r
   expect(localStorage.getItem('unrelated-session')).toBe('keep')
 })
 
-it('has a Settings center with substantive working sections and no fake notification toggles', () => {
+it('shows Settings categories separately and opens only the selected subsection', () => {
   renderSettings()
-  for (const name of ['Language','Appearance & accessibility','Learning preferences','Account, security & privacy','AI lessons & downloads','Installed app updates']) {
-    expect(screen.getByRole('heading',{name})).toBeTruthy()
-  }
+  expect(screen.getByRole('button',{name:/Language/})).toBeTruthy()
+  expect(screen.getByRole('button',{name:/Appearance & accessibility/})).toBeTruthy()
+  expect(screen.queryByRole('heading',{name:'Language'})).toBeNull()
+  fireEvent.click(screen.getByRole('button',{name:/Language/}))
+  expect(screen.getByRole('heading',{name:'Language'})).toBeTruthy()
+  expect(screen.queryByRole('heading',{name:'Appearance & accessibility'})).toBeNull()
+  expect(screen.getByRole('button',{name:'← All settings'})).toBeTruthy()
+  fireEvent.click(screen.getByRole('button',{name:'← All settings'}))
+  fireEvent.click(screen.getByRole('button',{name:/Learning preferences/}))
+  expect(screen.getByRole('heading',{name:'Learning preferences'})).toBeTruthy()
   expect(screen.getByText(/Email, SMS and push reminders are not yet connected/)).toBeTruthy()
   expect(screen.queryByRole('checkbox',{name:/Enable push notifications/})).toBeNull()
 })
@@ -144,7 +151,7 @@ it('returns from Settings to MELA home, clears the settings anchor and closes th
   act(() => { window.dispatchEvent(new Event('mela:open-settings')) })
   expect(container.querySelector('#mela-settings-content')).not.toBeNull()
   window.history.replaceState(null, '', '/mela-app/#settings-learning')
-  fireEvent.click(screen.getAllByRole('link',{name:'Back to MELA Home'})[0])
+  fireEvent.click(screen.getAllByRole('button',{name:'Back to MELA Home'})[0])
   expect(container.querySelector('#mela-settings-content')).toBeNull()
   expect(window.location.hash).toBe('')
   expect(home).toHaveBeenCalledOnce()
@@ -177,9 +184,10 @@ it('shows a replayable animation preview and respects the MELA reduced-motion se
 it('changes Settings sections without adding Android Back history entries', () => {
   renderSettings()
   const before = window.location.href
-  fireEvent.click(screen.getByRole('button',{name:'Learning'}))
-  expect(window.location.href).toBe(before)
-  expect(window.location.hash.startsWith('#settings-')).toBe(false)
+  fireEvent.click(screen.getByRole('button',{name:/Learning preferences/}))
+  expect(window.location.href).not.toBe(before)
+  expect(window.location.hash).toBe('#settings-learning')
+  expect(screen.getByRole('heading',{name:'Learning preferences'})).toBeTruthy()
 })
 
 it('closes Settings when Android Back restores the prior history entry', () => {
@@ -197,7 +205,7 @@ it('returns to the dashboard even without a mounted student router listener', ()
   window.history.replaceState(null, '', '/mela-app/?view=practice&mela_refresh=old#settings-updates')
   const {container}=renderSettings()
   act(() => { window.dispatchEvent(new Event('mela:open-settings')) })
-  fireEvent.click(screen.getAllByRole('link',{name:'Back to MELA Home'})[0])
+  fireEvent.click(screen.getAllByRole('button',{name:'Back to MELA Home'})[0])
   expect(container.querySelector('#mela-settings-content')).toBeNull()
   expect(new URLSearchParams(window.location.search).get('view')).toBe('dashboard')
   expect(new URLSearchParams(window.location.search).get('mela_refresh')).toBeNull()
@@ -207,9 +215,8 @@ it('returns to the dashboard even without a mounted student router listener', ()
 
 it('has a real Home destination and removes Settings controls after Home', () => {
   renderSettings()
-  const link = screen.getAllByRole('link', {name:'Back to MELA Home'})[0]
-  expect(link.getAttribute('href')).toMatch(/\?view=dashboard$/)
-  fireEvent.click(link)
+  const homeButton = screen.getAllByRole('button', {name:'Back to MELA Home'})[0]
+  fireEvent.click(homeButton)
   expect(screen.queryByRole('heading', {name:'Settings'})).toBeNull()
   expect(screen.getByRole('button', {name:'Settings & downloads — app version'}).getAttribute('aria-expanded')).toBe('false')
 })

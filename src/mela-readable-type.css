@@ -52,3 +52,73 @@ body { font-size: 17px; line-height: 1.6; }
   body, .mela-professional, .auth-layout { font-size: 17px; }
   .mela-professional .bottom-nav button { font-size: .9rem; }
 }
+
+
+/* MELA platform-wide light-blue canvas.
+   Applies to every signed-in module, nested subsection, and account screen;
+   keeps content cards and forms white for clear contrast. */
+:root {
+  color-scheme: light;
+  --bg: #e8f3ff;
+  --surface: #ffffff;
+  --surface-2: #f4f8ff;
+  --line: #d5e4f5;
+  --ink: #172b4d;
+  --muted: #5d6d85;
+}
+html, body, #root {
+  background-color: #e8f3ff;
+}
+body {
+  color-scheme: light;
+  background: #e8f3ff;
+  color: #172b4d;
+}
+.auth-shell,
+.centered-loading,
+.page-loading {
+  background-color: #e8f3ff;
+}
+.app-shell,
+.app-shell.mela-professional {
+  --bg: #e8f3ff;
+  --surface: #ffffff;
+  --surface-2: #f4f8ff;
+  --line: #d5e4f5;
+  --ink: #172b4d;
+  --muted: #5d6d85;
+  background-color: #e8f3ff !important;
+  color: #172b4d;
+}
+#main-content,
+#main-content > main,
+#main-content > section,
+.dash-main,
+.dashboard-main,
+.page-content,
+.page-container,
+.page-shell,
+.section-page,
+.subsection-page {
+  background-color: #e8f3ff;
+}
+html[data-mela-theme='dark'] body,
+html[data-mela-theme='dark'] .app-shell,
+html[data-mela-theme='dark'] .app-shell.mela-professional,
+html[data-mela-theme='dark'] #main-content,
+html[data-mela-theme='dark'] #main-content > main,
+html[data-mela-theme='dark'] #main-content > section {
+  background-color: #e8f3ff !important;
+  color: #172b4d;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-mela-theme='system'] body,
+  html[data-mela-theme='system'] .app-shell,
+  html[data-mela-theme='system'] .app-shell.mela-professional,
+  html[data-mela-theme='system'] #main-content,
+  html[data-mela-theme='system'] #main-content > main,
+  html[data-mela-theme='system'] #main-content > section {
+    background-color: #e8f3ff !important;
+    color: #172b4d;
+  }
+}

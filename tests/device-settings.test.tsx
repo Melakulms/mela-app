@@ -54,7 +54,7 @@ it('does not show an unnecessary MELA Home button in the page header', () => {
   const navigation = container.querySelector('nav.settings-buttons')
   expect(navigation?.querySelector('a')).toBeNull()
   expect(screen.queryByRole('link',{name:'MELA Home',exact:true})).toBeNull()
-  expect(screen.getByRole('button',{name:'Settings & downloads — app version'})).toBeTruthy()
+  expect(screen.getByRole('button',{name:'Settings'})).toBeTruthy()
   act(() => { window.dispatchEvent(new Event('mela:open-settings')) })
   expect(screen.getAllByRole('button',{name:'Back to MELA Home'}).length).toBeGreaterThan(0)
 })
@@ -234,7 +234,7 @@ it('has a real Home destination and removes Settings controls after Home', () =>
   const homeButton = screen.getAllByRole('button', {name:'Back to MELA Home'})[0]
   fireEvent.click(homeButton)
   expect(screen.queryByRole('heading', {name:'Settings'})).toBeNull()
-  expect(screen.getByRole('button', {name:'Settings & downloads — app version'}).getAttribute('aria-expanded')).toBe('false')
+  expect(screen.getByRole('button', {name:'Settings'}).getAttribute('aria-expanded')).toBe('false')
 })
 
 it('drops Settings when Android restores a cached page', () => {

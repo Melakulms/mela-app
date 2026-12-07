@@ -96,6 +96,8 @@ it('keeps a user-set learning target and retains other saved account data when r
   renderSettings(true, 'learning')
   fireEvent.change(screen.getByLabelText('Daily study target (minutes on this device)'), {target:{value:'45'}})
   expect(JSON.parse(localStorage.getItem('mela_device_preferences_v1')!).dailyStudyMinutes).toBe(45)
+  fireEvent.click(screen.getByRole('button',{name:'← All settings'}))
+  fireEvent.click(screen.getByRole('button',{name:/Appearance & accessibility/}))
   fireEvent.click(screen.getByRole('button',{name:'Reset display settings'}))
   expect(JSON.parse(localStorage.getItem('mela_device_preferences_v1')!).dailyStudyMinutes).toBe(45)
   fireEvent.click(screen.getByRole('button',{name:'Cancel reset'}))

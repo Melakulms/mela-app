@@ -2,15 +2,24 @@ import {afterEach, expect, it, vi} from 'vitest'
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react'
 import DeviceSettings from '../src/components/DeviceSettings'
 import DraftCourseReader from '../src/components/DraftCourseReader'
-function renderSettings(open = true) {
+function renderSettings(open = true, section?: 'appearance' | 'learning' | 'downloads' | 'updates') {
   const result = render(<DeviceSettings />)
   if (open) act(() => { window.dispatchEvent(new Event('mela:open-settings')) })
+  if (section) {
+    const labels = {
+      appearance: /Appearance & accessibility/,
+      learning: /Learning preferences/,
+      downloads: /AI lessons & downloads/,
+      updates: /App updates/,
+    }
+    fireEvent.click(screen.getByRole('button', {name: labels[section]}))
+  }
   return result
 }
 afterEach(() => {cleanup(); localStorage.clear(); document.documentElement.className = ''})
 it('applies and persists accessibility preferences and resets them without clearing accounts', () => {
   localStorage.setItem('unrelated-session','keep')
-  renderSettings()
+  renderSettings(true, 'appearance')
   fireEvent.click(screen.getByLabelText('Larger text'))
   expect(document.documentElement.classList.contains('mela-large-text')).toBe(true)
   expect(JSON.parse(localStorage.getItem('mela_device_preferences_v1')!).largeText).toBe(true)
@@ -21,7 +30,7 @@ it('applies and persists accessibility preferences and resets them without clear
   expect(localStorage.getItem('unrelated-session')).toBe('keep')
 })
 it('provides a real lesson download distinct from app installation', () => {
-  renderSettings()
+  renderSettings(true, 'downloads')
   expect(screen.getByRole('link',{name:'Download lesson handbook'}).getAttribute('download')).toBe('MELA-AI-Year-One.html')
 })
 it('reads the first and last weekly lessons without a database or completion claim', () => {
@@ -34,7 +43,7 @@ it('reads the first and last weekly lessons without a database or completion cla
 })
 
 it('shows a clear update control without falsely promising to deploy development changes', () => {
-  renderSettings()
+  renderSettings(true, 'updates')
   expect(screen.getByRole('button', {name:'Check and refresh installed MELA'})).toBeTruthy()
   expect(screen.getByText(/not an APK/)).toBeTruthy()
   expect(screen.getByText(/does not install unreleased development features/)).toBeTruthy()
@@ -55,11 +64,12 @@ it('opens the published Settings panel from signed-in navigation', () => {
   expect(container.querySelector('#mela-settings-content')).toBeNull()
   act(() => { window.dispatchEvent(new Event('mela:open-settings')) })
   expect(container.querySelector('#mela-settings-content')).not.toBeNull()
+  fireEvent.click(screen.getByRole('button',{name:/App updates/}))
   expect(screen.getByText('MELA release')).toBeTruthy()
 })
 
 it('labels only deployed features as published and explains why registration does not reopen for signed-in accounts', () => {
-  renderSettings()
+  renderSettings(true, 'updates')
   expect(screen.getByText(/Release not verified on this device/)).toBeTruthy()
   expect(screen.getByText(/Not published in this release/)).toBeTruthy()
   expect(screen.getByText(/MELA opens your existing account rather than showing registration again/)).toBeTruthy()
@@ -67,7 +77,7 @@ it('labels only deployed features as published and explains why registration doe
 })
 
 it('applies real theme, high contrast and simpler visuals and persists them on this device', () => {
-  const { unmount } = renderSettings()
+  const { unmount } = renderSettings(true, 'appearance')
   fireEvent.change(screen.getByLabelText('Color theme'), { target: {value:'light'} })
   fireEvent.click(screen.getByLabelText('High contrast'))
   fireEvent.click(screen.getByLabelText('Simpler visual effects'))
@@ -83,7 +93,7 @@ it('applies real theme, high contrast and simpler visuals and persists them on t
 
 it('keeps a user-set learning target and retains other saved account data when resetting display', () => {
   localStorage.setItem('unrelated-session','keep')
-  renderSettings()
+  renderSettings(true, 'learning')
   fireEvent.change(screen.getByLabelText('Daily study target (minutes on this device)'), {target:{value:'45'}})
   expect(JSON.parse(localStorage.getItem('mela_device_preferences_v1')!).dailyStudyMinutes).toBe(45)
   fireEvent.click(screen.getByRole('button',{name:'Reset display settings'}))
@@ -109,7 +119,7 @@ it('shows Settings categories separately and opens only the selected subsection'
 })
 
 it('changes MELA accent palette and comfortable reading spacing on the device', () => {
-  renderSettings()
+  renderSettings(true, 'appearance')
   fireEvent.change(screen.getByLabelText('Accent color'),{target:{value:'violet'}})
   fireEvent.change(screen.getByLabelText('Reading spacing'),{target:{value:'relaxed'}})
   expect(document.documentElement.dataset.melaAccent).toBe('violet')
@@ -121,7 +131,7 @@ it('changes MELA accent palette and comfortable reading spacing on the device', 
 
 it('enables and persists Focus mode without removing study progress or account information', () => {
   localStorage.setItem('unrelated-session','keep')
-  const {unmount}=renderSettings()
+  const {unmount}=renderSettings(true, 'learning')
   fireEvent.click(screen.getByRole('checkbox',{name:'Focus mode'}))
   expect(document.documentElement.classList.contains('mela-focus-mode')).toBe(true)
   expect(JSON.parse(localStorage.getItem('mela_device_preferences_v1')!).focusMode).toBe(true)
@@ -132,7 +142,7 @@ it('enables and persists Focus mode without removing study progress or account i
 })
 
 it('resets new reading, focus and accent options only after confirmation', () => {
-  renderSettings()
+  renderSettings(true, 'appearance')
   fireEvent.change(screen.getByLabelText('Accent color'),{target:{value:'coral'}})
   fireEvent.change(screen.getByLabelText('Reading spacing'),{target:{value:'compact'}})
   fireEvent.click(screen.getByRole('checkbox',{name:'Focus mode'}))
@@ -168,7 +178,7 @@ it('supports Escape from Settings without signing the user out', () => {
 })
 
 it('shows a replayable animation preview and respects the MELA reduced-motion setting', () => {
-  renderSettings()
+  renderSettings(true, 'appearance')
   const demo = screen.getByRole('img', {name:'MELA animated gold star and brand card'})
   expect(screen.getByText('MELA in motion')).toBeTruthy()
   expect(screen.getByText(/Animation enabled/)).toBeTruthy()

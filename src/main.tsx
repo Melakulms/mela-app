@@ -142,7 +142,6 @@ createRoot(document.getElementById('root')!).render(
     <I18nProvider>
       <ErrorBoundary>
         <InstallApp />
-        <a href={`${import.meta.env.BASE_URL}offline.html`} style={{display:'block',textAlign:'center',padding:8}}>Offline library · public study materials</a>
         <DeviceSettings />
         <Suspense fallback={<div className="centered-loading" role="status">Loading MELA…</div>}>
           {certificateCode ? <CertificateVerification code={certificateCode} /> : <App />}

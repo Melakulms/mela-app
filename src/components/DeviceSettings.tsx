@@ -108,8 +108,9 @@ export default function DeviceSettings() {
       // On Android the Back key pops the harmless Settings history entry.
       // Return to the dashboard without accidentally exiting MELA.
       if (!wasOpen.current) return
-      if (window.location.hash.startsWith('#settings-')) {
-        setSelectedSection(window.location.hash.slice('#settings-'.length))
+      if (window.history.state?.melaSettingsOpen) {
+        setSelectedSection(window.location.hash.startsWith('#settings-')
+          ? window.location.hash.slice('#settings-'.length) : null)
       } else {
         backHome()
       }
@@ -230,7 +231,7 @@ export default function DeviceSettings() {
 
       {selectedSection ? <button type="button" className="btn btn-secondary settings-back-button" onClick={() => {
         setSelectedSection(null)
-        window.history.pushState({ ...(window.history.state ?? {}), melaSettingsOpen: true }, '', window.location.pathname + window.location.search)
+        window.history.replaceState({ ...(window.history.state ?? {}), melaSettingsOpen: true }, '', window.location.pathname + window.location.search)
       }}>← All settings</button> : <div className="settings-category-grid" aria-label="Settings categories">
         {([
           ['language','Language','Choose the language used by MELA'],

@@ -221,7 +221,7 @@ export default function DeviceSettings() {
     <button type="button" className="btn btn-secondary" aria-expanded={isOpen} aria-controls="mela-settings-content" onClick={() => {
       if (wasOpen.current) backHome()
       else markSettingsOpen()
-    }}>Settings & downloads — app version</button></nav>
+    }}>Settings</button></nav>
     {isOpen && <div className="settings-center" id="mela-settings-content">
       <div className="settings-center-heading">
         <div><span className="settings-kicker">MELA PERSONALIZATION</span><h1>Settings</h1><p>Make MELA comfortable to read and use. Changes below work immediately on this phone.</p></div>

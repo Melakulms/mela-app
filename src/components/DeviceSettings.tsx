@@ -306,6 +306,13 @@ export default function DeviceSettings() {
             </p>
           </div>
         </div>
+        <div className="settings-confirm-area">
+          {showResetConfirmation ? <>
+            <p>Reset only this device's appearance, focus mode and study-target preferences? This will not remove your account, sign you out or delete learning data.</p>
+            <button type="button" className="btn btn-secondary" onClick={() => setShowResetConfirmation(false)}>Cancel reset</button>{' '}
+            <button type="button" className="btn btn-primary" onClick={resetSettings}>Confirm reset display settings</button>
+          </> : <button type="button" className="btn btn-secondary" onClick={() => setShowResetConfirmation(true)}>Reset display settings</button>}
+        </div>
       </section>
       )}
 
@@ -335,13 +342,6 @@ export default function DeviceSettings() {
         <p>Open <strong>Profile</strong> in the student's bottom navigation to edit account information. Use the <strong>Log out</strong> icon in the signed-in header to safely leave your account.</p>
         <p>For beta accounts, choose <strong>Forgot password</strong> on the login screen and use the saved recovery code. Don't share your password or recovery code.</p>
         <p>Teacher qualification approval, parent access, account deletion and personal-data exports require verified server-side processes. Changing these device controls cannot grant access or bypass them.</p>
-        <div className="settings-confirm-area">
-          {showResetConfirmation ? <>
-            <p>Reset only this device's appearance, focus mode and study-target preferences? This will not remove your account, sign you out or delete learning data.</p>
-            <button type="button" className="btn btn-secondary" onClick={() => setShowResetConfirmation(false)}>Cancel reset</button>{' '}
-            <button type="button" className="btn btn-primary" onClick={resetSettings}>Confirm reset display settings</button>
-          </> : <button type="button" className="btn btn-secondary" onClick={() => setShowResetConfirmation(true)}>Reset display settings</button>}
-        </div>
       </section>
       )}
 

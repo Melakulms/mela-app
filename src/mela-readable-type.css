@@ -122,3 +122,43 @@ html[data-mela-theme='dark'] #main-content > section {
     color: #172b4d;
   }
 }
+
+
+/* Strong canvas override: remove the old decorative app-shell gradient.
+   Keep cards, question panels, forms and navigation surfaces white. */
+html,
+body,
+#root,
+#root > *,
+.app-shell,
+.app-shell.mela-professional {
+  background: #e8f3ff !important;
+  background-image: none !important;
+}
+.app-shell.mela-professional {
+  --bg: #e8f3ff !important;
+  --surface: #ffffff !important;
+  --surface-2: #f4f8ff !important;
+  --line: #d5e4f5 !important;
+  --ink: #172b4d !important;
+  --muted: #5d6d85 !important;
+}
+.app-shell.mela-professional #main-content,
+.app-shell.mela-professional #main-content > main,
+.app-shell.mela-professional #main-content > section,
+.app-shell.mela-professional .dashboard-main,
+.app-shell.mela-professional .dash-main,
+.app-shell.mela-professional .page-content,
+.app-shell.mela-professional .page-container,
+.app-shell.mela-professional .page-shell,
+.app-shell.mela-professional .section-page,
+.app-shell.mela-professional .subsection-page,
+.app-shell.mela-professional [data-page-root] {
+  background: #e8f3ff !important;
+  background-image: none !important;
+  color: #172b4d;
+}
+html[data-mela-theme='dark'] .app-shell.mela-professional,
+html[data-mela-theme='system'] .app-shell.mela-professional {
+  color-scheme: light !important;
+}

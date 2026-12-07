@@ -24,6 +24,7 @@ export default function DeviceSettings() {
   const [updateNotice, setUpdateNotice] = useState('')
   const [showResetConfirmation, setShowResetConfirmation] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
+  const [isAuthScreen, setIsAuthScreen] = useState(false)
   const [motionPreviewRun, setMotionPreviewRun] = useState(0)
   const wasOpen = useRef(false)
   const settingsHistoryEntry = useRef(false)
@@ -75,6 +76,18 @@ export default function DeviceSettings() {
     if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(focusHome)
     else focusHome()
   }
+
+  useEffect(() => {
+    // Keep device settings out of the signed-out registration and login flow.
+    // The app swaps these screens without changing the page URL.
+    const syncAuthVisibility = () => {
+      setIsAuthScreen(Boolean(document.querySelector('.auth-shell.auth-layout, main.auth-shell, .auth-layout')))
+    }
+    syncAuthVisibility()
+    const observer = new MutationObserver(syncAuthVisibility)
+    observer.observe(document.getElementById('root') ?? document.body, { childList: true, subtree: true })
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
@@ -186,6 +199,8 @@ export default function DeviceSettings() {
       setCheckingUpdate(false)
     }
   }
+
+  if (isAuthScreen) return null
 
   return <section className="device-settings" id="mela-settings">
     <nav aria-label="MELA settings" className="settings-buttons">

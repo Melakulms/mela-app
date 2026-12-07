@@ -227,11 +227,11 @@ export default function Register({ onSwitchToLogin, onRegistered }: {
       <h1>{t('authJoin')}</h1>
       <StepProgress step={step} total={stepCount} title={stepTitle} />
       <p className="auth-subtitle">{t('authJoinHelp')}</p>
-      <section className="registration-verification-popout registration-intro" aria-label="How to create your MELA account">
-        <p><strong>Use the access code provided by MELA to create your account.</strong></p>
-        <p>Create your MELA account in a few simple steps.</p>
-        <p><strong>No invitation yet?</strong> Enter your username and account type below, then get a verification code from our Telegram bot. Never send your password or recovery code to the bot.</p>
-        <p>Register without email using a private Telegram verification code or an administrator invitation. This verifies invitation control only; it is not verified email, phone ownership, or legal identity. Additional verification is required for protected features. Guardian consent and professional verification are separate checks.</p>
+      <section className="registration-verification-popout registration-intro" aria-label={t('authRegisterIntroTitle')}>
+        <h2>{t('authRegisterIntroTitle')}</h2>
+        <p>{t('authRegisterIntroAccess')}</p>
+        <p><strong>{t('authRegisterIntroNoInvite')}</strong></p>
+        <p>{t('authRegisterIntroSafety')}</p>
       </section>
       <div className="auth-switch"><button type="button" disabled={busy} onClick={() => { setMode('email'); setStep(1); setError('') }}>{t('authSwitchEmail')}</button></div>
 

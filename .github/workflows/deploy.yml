@@ -63,8 +63,9 @@ jobs:
           # Verify the step-by-step registration wizard, not obsolete labels from older screens.
           grep -R -F -q "Create your MELA account" dist/assets
           grep -R -F -q "Account type (required)" dist/assets
-          grep -R -F -q "Access code" dist/assets
-          grep -R -F -q "Step" dist/assets
+          grep -R -F -q "Verify with Telegram" dist/assets
+          grep -R -F -q "Get Telegram verification code" dist/assets
+          grep -R -F -q "Safety and consent" dist/assets
 
           printf '{"commit":"%s","published_from":"github-actions"}\n' "$GITHUB_SHA" > dist/mela-release.json
           test -s dist/mela-release.json

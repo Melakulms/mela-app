@@ -871,6 +871,7 @@ html[data-mela-reading='compact'] .lesson-content p { line-height: 1.35; }
 .auth-layout .auth-card .registration-step-meta strong { color:#183b63; }
 .auth-layout .auth-card .registration-progress span { background:#e1eaf5; }
 .auth-layout .auth-card .registration-progress span.is-complete { background:#2875d3; }
+.registration-intro { margin:.35rem 0 1rem; padding:.9rem 1rem; border:1px solid #c9dcf4; border-left:4px solid #2875d3; border-radius:.9rem; background:#fff; color:#294766; font-size:.9rem; line-height:1.6; box-shadow:0 8px 22px rgba(25,73,130,.07); }
 .registration-verification-details { margin:.15rem 0 1.1rem; }
 .registration-verification-details summary { display:inline-flex; align-items:center; gap:.4rem; color:#145eb5; font-size:.9rem; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 .registration-verification-details summary strong { font-weight:850; }

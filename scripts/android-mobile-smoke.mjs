@@ -60,7 +60,7 @@ try {
   })
 
   await step('Settings navigation stays in the app without anchor history', async () => {
-    await page.getByRole('button', { name: 'Settings & downloads — app version' }).click()
+    await page.getByRole('button', { name: 'Settings' }).click()
     assert.equal(await page.locator('#mela-settings-content').isVisible(), true)
     const before = page.url()
     await page.locator('.settings-jump').getByRole('button', { name: 'Learning' }).click()
@@ -92,7 +92,7 @@ try {
   })
 
   await step('Android browser Back closes Settings without leaving MELA', async () => {
-    await page.getByRole('button', { name: 'Settings & downloads — app version' }).click()
+    await page.getByRole('button', { name: 'Settings' }).click()
     assert.equal(await page.locator('#mela-settings-content').isVisible(), true)
     const beforeBack = await page.evaluate(() => ({ state: history.state, url: location.href }))
     assert.equal(beforeBack.state?.melaSettingsOpen, true, 'Settings must add an Android Back history entry')
@@ -291,12 +291,12 @@ try {
       // The public header no longer needs a redundant Home button. The
       // Settings panel still provides a working return to signed-in Home.
       assert.equal(await signedPage.getByRole('link',{name:'MELA Home',exact:true}).count(),0)
-      await signedPage.getByRole('button',{name:'Settings & downloads — app version'}).click()
+      await signedPage.getByRole('button',{name:'Settings'}).click()
       await signedPage.getByRole('link',{name:'Back to MELA Home',exact:true}).first().click()
       await signedPage.getByRole('heading',{name:'Complete your education profile',exact:true}).waitFor()
       assert.equal(await signedPage.getByRole('heading',{name:'Complete your education profile',exact:true}).count(),1,
         'Returning Home must not bypass required education setup')
-      await signedPage.getByRole('button',{name:'Settings & downloads — app version'}).click()
+      await signedPage.getByRole('button',{name:'Settings'}).click()
       await signedPage.getByRole('button',{name:'Sign out',exact:true}).click()
       await signedPage.getByLabel('Email or MELA username').waitFor()
       assert.equal(await signedPage.locator('#mela-settings-content').count(),0)

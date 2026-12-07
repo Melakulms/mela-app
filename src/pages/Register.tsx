@@ -226,7 +226,8 @@ export default function Register({ onSwitchToLogin, onRegistered }: {
       <span className="auth-wordmark">MELA</span>
       <h1>{t('authJoin')}</h1>
       <StepProgress step={step} total={stepCount} title={stepTitle} />
-      <p className="auth-subtitle">{t('authJoinHelp')} Register in a few guided steps using your MELA access code.</p>
+      <p className="auth-subtitle">{t('authJoinHelp')} Create your MELA account in a few simple steps.</p>
+      <p className="registration-intro">No invitation yet? Enter your username and account type below, then get a verification code from our Telegram bot. Never send your password or recovery code to the bot.</p>
       <details className="registration-verification-details">
         <summary><strong>Important: understand how account verification works</strong></summary>
         <div className="registration-verification-popout">
@@ -235,13 +236,6 @@ export default function Register({ onSwitchToLogin, onRegistered }: {
           <p>Guardian consent and professional verification are separate checks.</p>
         </div>
       </details>
-
-      <div className="banner banner-info">
-        <strong>Start learning now — no account needed</strong>
-        <p>Try free maths practice and read the AI foundations handbook. The handbook is a draft awaiting teacher review. These public resources do not save progress to an account.</p>
-        <a className="btn btn-secondary btn-block" href={`${import.meta.env.BASE_URL}offline.html`}>Open free study library</a>
-        <p>No invitation yet? Enter your username and account type below, then get a verification code from our Telegram bot. Never send your password or recovery code to the bot.</p>
-      </div>
       <div className="auth-switch"><button type="button" disabled={busy} onClick={() => { setMode('email'); setStep(1); setError('') }}>{t('authSwitchEmail')}</button></div>
 
       {error && <div className="banner banner-error" role="alert">{error}</div>}

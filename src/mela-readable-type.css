@@ -1,0 +1,54 @@
+/* MELA global readability layer — consistent, phone-first typography. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font-size: 17px; line-height: 1.6; }
+.mela-professional { font-size: 17px; line-height: 1.6; }
+.mela-professional :is(p, li, label, .field label, .field-hint, .field-error,
+  .auth-subtitle, .auth-switch, .banner, .role-option, .list-row-title,
+  .list-row-meta, .section-heading .muted, .dash-quote, .connection-banner,
+  .install-app summary, .install-app p, .device-settings summary,
+  .device-settings label, .question-prompt, .answer-choice, .empty-panel,
+  .badge-label, .stat-label, .pill, .pill-stat, .lang-select,
+  .bottom-nav button, .module-card p, .module-card .soon,
+  .mela-module-open, .mela-subsection-number, .mela-subsection-description,
+  .mela-subsection-action, .dashboard-tools-status) {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.mela-professional :is(h1, .dash-greeting h1) {
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  line-height: 1.2;
+}
+.mela-professional :is(h2, .section-heading h2, .dashboard-hero h2) {
+  font-size: clamp(1.45rem, 4.5vw, 1.85rem);
+  line-height: 1.3;
+}
+.mela-professional :is(h3, .module-card h3, .list-row-title,
+  .mela-subsection-title) {
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.mela-professional :is(button, input, select, textarea, .btn, .role-option) {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.mela-professional :is(input, select, textarea) {
+  min-height: 50px;
+}
+.mela-professional :is(button, .btn, .role-option, .bottom-nav button) {
+  min-height: 48px;
+}
+.auth-layout { font-size: 17px; line-height: 1.6; }
+.auth-layout :is(p, label, .field label, .field-hint, .field-error,
+  .auth-switch, .banner, .role-option, .auth-subtitle) {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.auth-layout :is(input, select, textarea) {
+  font-size: 1rem;
+  min-height: 50px;
+}
+.auth-layout .auth-card h1 { font-size: clamp(1.65rem, 5vw, 2.1rem); }
+@media (max-width: 540px) {
+  body, .mela-professional, .auth-layout { font-size: 17px; }
+  .mela-professional .bottom-nav button { font-size: .9rem; }
+}

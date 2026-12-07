@@ -24,6 +24,7 @@ export default function DeviceSettings() {
   const [updateNotice, setUpdateNotice] = useState('')
   const [showResetConfirmation, setShowResetConfirmation] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
+  const [selectedSection, setSelectedSection] = useState<string | null>(null)
   const [isAuthScreen, setIsAuthScreen] = useState(false)
   const [motionPreviewRun, setMotionPreviewRun] = useState(0)
   const wasOpen = useRef(false)
@@ -33,6 +34,7 @@ export default function DeviceSettings() {
     if (wasOpen.current) return
     wasOpen.current = true
     setIsOpen(true)
+    setSelectedSection(null)
     const previous = window.history.state
     const state = previous && typeof previous === 'object' ? previous : {}
     window.history.pushState({ ...state, melaSettingsOpen: true }, '', window.location.href)
@@ -42,6 +44,7 @@ export default function DeviceSettings() {
   const backHome = () => {
     wasOpen.current = false
     setIsOpen(false)
+    setSelectedSection(null)
     if (settingsHistoryEntry.current) {
       const previous = window.history.state
       const state = previous && typeof previous === 'object' ? previous : {}
@@ -78,6 +81,11 @@ export default function DeviceSettings() {
   }
 
   useEffect(() => {
+    document.body.classList.toggle('mela-settings-open', isOpen)
+    return () => document.body.classList.remove('mela-settings-open')
+  }, [isOpen])
+
+  useEffect(() => {
     // Keep device settings out of the signed-out registration and login flow.
     // The app swaps these screens without changing the page URL.
     const syncAuthVisibility = () => {
@@ -99,7 +107,12 @@ export default function DeviceSettings() {
     const restoreOnBack = () => {
       // On Android the Back key pops the harmless Settings history entry.
       // Return to the dashboard without accidentally exiting MELA.
-      if (wasOpen.current && !window.history.state?.melaSettingsOpen) backHome()
+      if (!wasOpen.current) return
+      if (window.location.hash.startsWith('#settings-')) {
+        setSelectedSection(window.location.hash.slice('#settings-'.length))
+      } else {
+        backHome()
+      }
     }
     const restoredPage = (event: PageTransitionEvent) => {
       if (event.persisted) backHome()
@@ -145,7 +158,7 @@ export default function DeviceSettings() {
       const panel = document.getElementById('mela-settings') as HTMLElement | null
       if (panel) {
         markSettingsOpen()
-        panel.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+        panel.scrollIntoView?.({ behavior: 'auto', block: 'start' })
         panel.querySelector('button')?.focus()
       }
     }
@@ -202,7 +215,7 @@ export default function DeviceSettings() {
 
   if (isAuthScreen) return null
 
-  return <section className="device-settings" id="mela-settings">
+  return <section className={`device-settings${isOpen ? " is-open" : ""}`} id="mela-settings">
     <nav aria-label="MELA settings" className="settings-buttons">
     <button type="button" className="btn btn-secondary" aria-expanded={isOpen} aria-controls="mela-settings-content" onClick={() => {
       if (wasOpen.current) backHome()
@@ -211,15 +224,29 @@ export default function DeviceSettings() {
     {isOpen && <div className="settings-center" id="mela-settings-content">
       <div className="settings-center-heading">
         <div><span className="settings-kicker">MELA PERSONALIZATION</span><h1>Settings</h1><p>Make MELA comfortable to read and use. Changes below work immediately on this phone.</p></div>
-        <a className="btn btn-primary" href={`${import.meta.env.BASE_URL}?view=dashboard`} onClick={backHome}>Back to MELA Home</a>
+        <button type="button" className="btn btn-primary" onClick={backHome}>Back to MELA Home</button>
       </div>
       {notice && <div className="banner banner-info" role="status">{notice}</div>}
 
-      <nav className="settings-jump" aria-label="Settings sections">
-        {([['settings-language','Language'],['settings-appearance','Appearance'],['settings-learning','Learning'],['settings-security','Security'],['settings-downloads','Downloads'],['settings-updates','Updates']] as const).map(([id,label]) =>
-          <button type="button" key={id} className="btn btn-secondary" onClick={() => document.getElementById(id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })}>{label}</button>)}
-      </nav>
+      {selectedSection ? <button type="button" className="btn btn-secondary settings-back-button" onClick={() => {
+        setSelectedSection(null)
+        window.history.pushState({ ...(window.history.state ?? {}), melaSettingsOpen: true }, '', window.location.pathname + window.location.search)
+      }}>← All settings</button> : <div className="settings-category-grid" aria-label="Settings categories">
+        {([
+          ['language','Language','Choose the language used by MELA'],
+          ['appearance','Appearance & accessibility','Colors, text size and motion'],
+          ['learning','Learning preferences','Study goals and focus mode'],
+          ['security','Account, security & privacy','Account guidance and privacy'],
+          ['downloads','AI lessons & downloads','Learning resources for offline use'],
+          ['updates','App updates','Check the installed MELA version'],
+        ] as const).map(([id,label,description]) => <button type="button" key={id} className="settings-category-card" onClick={() => {
+          window.history.pushState({ ...(window.history.state ?? {}), melaSettingsOpen: true }, '', '#settings-' + id)
+          setSelectedSection(id)
+          window.scrollTo?.(0, 0)
+        }}><strong>{label}</strong><span>{description}</span><b aria-hidden="true">›</b></button>)}
+      </div>}
 
+      {selectedSection === 'language' && (
       <section id="settings-language" className="settings-group" aria-labelledby="settings-language-heading">
         <h2 id="settings-language-heading">Language</h2>
         <label className="settings-control">Interface language
@@ -229,7 +256,9 @@ export default function DeviceSettings() {
         </label>
         <p className="settings-hint">Your selection is saved on this phone. The signed-in account's preferred language is managed separately in your profile; some course and question content still appears in English.</p>
       </section>
+      )}
 
+      {selectedSection === 'appearance' && (
       <section id="settings-appearance" className="settings-group" aria-labelledby="settings-appearance-heading">
         <h2 id="settings-appearance-heading">Appearance & accessibility</h2>
         <label className="settings-control">Color theme
@@ -277,7 +306,9 @@ export default function DeviceSettings() {
           </div>
         </div>
       </section>
+      )}
 
+      {selectedSection === 'learning' && (
       <section id="settings-learning" className="settings-group" aria-labelledby="settings-learning-heading">
         <h2 id="settings-learning-heading">Learning preferences</h2>
         <label className="settings-control">Daily study target (minutes on this device)
@@ -295,7 +326,9 @@ export default function DeviceSettings() {
         <h3>Notifications</h3>
         <p className="settings-hint">Email, SMS and push reminders are not yet connected to user preferences. They cannot be enabled or disabled from this device-settings screen. Essential account messages follow the existing account process.</p>
       </section>
+      )}
 
+      {selectedSection === 'security' && (
       <section id="settings-security" className="settings-group" aria-labelledby="settings-security-heading">
         <h2 id="settings-security-heading">Account, security & privacy</h2>
         <p>Open <strong>Profile</strong> in the student's bottom navigation to edit account information. Use the <strong>Log out</strong> icon in the signed-in header to safely leave your account.</p>
@@ -309,7 +342,9 @@ export default function DeviceSettings() {
           </> : <button type="button" className="btn btn-secondary" onClick={() => setShowResetConfirmation(true)}>Reset display settings</button>}
         </div>
       </section>
+      )}
 
+      {selectedSection === 'downloads' && (
       <section id="settings-downloads" className="settings-group" aria-labelledby="settings-downloads-heading">
         <h2 id="settings-downloads-heading">AI lessons & downloads</h2>
         <p>The AI Year One handbook contains 52 weekly draft lessons. It still needs professional teacher review and does not award certificates or recorded completion.</p>
@@ -319,7 +354,9 @@ export default function DeviceSettings() {
         </div>
         <p className="settings-hint">MELA is an installable website (PWA), not an APK. On Android Chrome, use the browser menu → Install app or Add to Home screen.</p>
       </section>
+      )}
 
+      {selectedSection === 'updates' && (
       <section id="settings-updates" className="settings-group" aria-labelledby="settings-updates-heading">
         <h2 id="settings-updates-heading">Installed app updates</h2>
         <p><strong>MELA release</strong> · {releaseVersion ? `Verified online build ${releaseVersion}` : 'Release not verified on this device'}</p>
@@ -340,7 +377,8 @@ export default function DeviceSettings() {
           <p>Verified teachers can currently access Educator content review → Question reviews from the teacher dashboard where their permissions allow. The verification team reviews teacher credentials.</p>
         </details>
       </section>
-      <a className="btn btn-primary btn-block" href={`${import.meta.env.BASE_URL}?view=dashboard`} onClick={backHome}>Back to MELA Home</a>
+      )}
+      <button type="button" className="btn btn-primary btn-block" onClick={backHome}>Back to MELA Home</button>
     </div>}
   </section>
 }
